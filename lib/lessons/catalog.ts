@@ -4,6 +4,7 @@ import { gitBranchingLesson } from './git-branching'
 import { gitRebaseLesson } from './git-rebase'
 import { gitConflictsLesson } from './git-conflicts'
 import { gitCherryPickLesson } from './git-cherry-pick'
+import { gitUndoLesson } from './git-undo'
 import { kafkaPartitionsLesson } from './kafka-partitions'
 import { kafkaReplicationLesson } from './kafka-replication'
 import { k8sPodsLesson } from './k8s-pods'
@@ -31,6 +32,7 @@ export const lessons: Record<string, Lesson> = {
   [gitRebaseLesson.id]: gitRebaseLesson,
   [gitConflictsLesson.id]: gitConflictsLesson,
   [gitCherryPickLesson.id]: gitCherryPickLesson,
+  [gitUndoLesson.id]: gitUndoLesson,
   [dockerContainersLesson.id]: dockerContainersLesson,
   [dockerComposeLesson.id]: dockerComposeLesson,
   [kafkaPartitionsLesson.id]: kafkaPartitionsLesson,
@@ -52,6 +54,7 @@ export const domains: Domain[] = [
       { id: 'git-rebase', title: 'Rebase, Step by Step', playable: true },
       { id: 'git-conflicts', title: 'Resolving Conflicts', playable: true },
       { id: 'git-cherry-pick', title: 'Cherry-Pick & Stashing', playable: true },
+      { id: 'git-undo', title: 'Revert & Soft Reset', playable: true },
     ],
   },
   {

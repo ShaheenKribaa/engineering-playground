@@ -287,7 +287,7 @@ export const dockerSimulator: Simulator<DockerState, DockerAction, DockerEvent, 
             status: 'running',
             ports: s.ports ?? [],
             networks: [network],
-            mounts: s.volume ? [s.volume] : [],
+            mounts: s.volume ? [{ volume: s.volume.name, path: s.volume.path }] : [],
             seq: working.seq,
           }
           working = { ...working, containers: [...working.containers, container], seq: working.seq + 1 }

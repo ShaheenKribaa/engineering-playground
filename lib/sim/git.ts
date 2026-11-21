@@ -484,7 +484,16 @@ export const gitSimulator: Simulator<GitState, GitAction, GitEvent, void> = {
         const current = state.branches[state.currentBranch!]
         let targetId: string | null = null
         const target = action.target.trim()
-        if (target === 'HEAD~1' || target === 'HEAD^') {
+        const headMatch = target.match(/^HEAD~(\d+)$/)
+        if (headMatch) {
+          const count = parseInt(headMatch[1], 10)
+          let curr: string | null = current.head
+          for (let i = 0; i < count && curr; i++) {
+            curr = state.commits[curr]?.parents[0] ?? null
+          }
+          if (!curr && count > 0) return fail(state, 'NO_PARENT', `fatal: HEAD does not have ${count} parent ancestors`)
+          targetId = curr
+        } else if (target === 'HEAD^' || target === 'HEAD~') {
           if (!current.head) return fail(state, 'NO_PARENT', 'fatal: HEAD has no parent')
           targetId = state.commits[current.head]?.parents[0] ?? null
         } else if (state.commits[target]) {

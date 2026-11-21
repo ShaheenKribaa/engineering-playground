@@ -191,7 +191,7 @@ export default function SimLabPage() {
   const getHints = () => {
     switch (activeSim) {
       case 'git':
-        return ['git commit -m "feat: login"', 'git switch -c feature', 'git rebase main', 'git cherry-pick <hash>', 'git reset --hard HEAD~1', 'git log']
+        return ['git commit -m "feat: login"', 'git switch -c feature', 'git merge feature', 'git rebase main', 'git cherry-pick <hash>', 'git reset --hard HEAD~1', 'git revert <hash>', 'git stash', 'git log', 'git status']
       case 'docker':
         return ['docker run --name app-2', 'docker compose up -d', 'docker compose down']
       case 'kafka':

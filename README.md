@@ -73,6 +73,7 @@ Integrated Web Audio API synthesizer (`lib/tones.ts`) generating subtle, pleasan
 | **Git** | **Rebase, Step by Step** | Replaying commit deltas onto upstream branches, rewriting commit SHAs, linear history. |
 | **Git** | **Resolving Conflicts** | 3-way conflict markers, staging resolutions, aborting vs. continuing rebase/merge. |
 | **Git** | **Cherry-Pick & Stashing** | Surgical commit grafting across branches, index stashing, dirty working tree preservation. |
+| **Git** | **Revert & Soft Reset** | Additive undo with `git revert` for shared branches, commit squashing with `git reset --soft`, audit trail preservation. |
 | **Docker** | **From Image to Container** | Content-addressable image layers, copy-on-write (CoW) container layer, volume mounting, port forwarding. |
 | **Docker** | **Compose Multi-Service Apps** | Defining multi-container topologies, custom bridge networks, service discovery via container DNS. |
 | **Kafka** | **Topics, Partitions & Offsets** | Commit logs, record offsets, key-based partitioning, consumer group rebalancing, and consumer lag. |
