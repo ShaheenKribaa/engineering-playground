@@ -62,14 +62,18 @@ export const networkingSimulator: Simulator<NetworkState, NetworkAction, Network
   },
 
   execute(state, action): Result {
-    const createPacket = (from: string, to: string, protocol: NetworkPacket['protocol'], summary: string): NetworkPacket => ({
-      id: `pkt-${Date.now()}-${Math.random().toString(36).substring(2, 5)}`,
-      from,
-      to,
-      protocol,
-      summary,
-      timestamp: Date.now(),
-    })
+    let packetSeq = state.packets.length
+    const createPacket = (from: string, to: string, protocol: NetworkPacket['protocol'], summary: string): NetworkPacket => {
+      packetSeq += 1
+      return {
+        id: `pkt-${packetSeq}`,
+        from,
+        to,
+        protocol,
+        summary,
+        timestamp: 1000 + packetSeq * 15,
+      }
+    }
 
     switch (action.type) {
       case 'dnsQuery': {

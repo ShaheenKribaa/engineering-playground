@@ -90,7 +90,7 @@ export default function SimLabPage() {
       let action: DockerAction | null = null
       if (trimmed.startsWith('docker run')) {
         const parts = trimmed.split(' ')
-        const name = parts[parts.indexOf('--name') + 1] || 'worker-' + Math.floor(Math.random() * 90 + 10)
+        const name = parts[parts.indexOf('--name') + 1] || `worker-${dockerState.containers.length + 1}`
         action = { type: 'run', name, image: 'nginx:alpine', ports: ['8080:80'] }
       } else if (trimmed.includes('compose up')) {
         action = {

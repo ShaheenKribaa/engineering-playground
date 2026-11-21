@@ -54,6 +54,14 @@ export type K8sEvent =
 
 type Result = SimulationResult<K8sState, K8sEvent>
 
+function deterministicHash(str: string): string {
+  let hash = 0
+  for (let i = 0; i < str.length; i++) {
+    hash = ((hash << 5) - hash + str.charCodeAt(i)) | 0
+  }
+  return Math.abs(hash).toString(36).padStart(5, '0').slice(0, 5)
+}
+
 export const k8sSimulator: Simulator<K8sState, K8sAction, K8sEvent, { nodes: number }> = {
   id: 'kubernetes',
   version: '1.0.0',
@@ -92,7 +100,7 @@ export const k8sSimulator: Simulator<K8sState, K8sAction, K8sEvent, { nodes: num
           const node = state.nodes[(i - 1) % state.nodes.length].name
           const pod: K8sPod = {
             id: `pod-${action.name}-${i}`,
-            name: `${action.name}-${Math.random().toString(36).substring(2, 7)}`,
+            name: `${action.name}-${deterministicHash(`${action.name}-${i}`)}`,
             deployment: action.name,
             node,
             status: 'Running',
@@ -127,8 +135,8 @@ export const k8sSimulator: Simulator<K8sState, K8sAction, K8sEvent, { nodes: num
             const index = currentPods.length + i
             const node = state.nodes[(index - 1) % state.nodes.length].name
             const pod: K8sPod = {
-              id: `pod-${action.name}-${Date.now()}-${i}`,
-              name: `${action.name}-${Math.random().toString(36).substring(2, 7)}`,
+              id: `pod-${action.name}-${index}`,
+              name: `${action.name}-${deterministicHash(`${action.name}-${index}`)}`,
               deployment: action.name,
               node,
               status: 'Running',
@@ -165,14 +173,15 @@ export const k8sSimulator: Simulator<K8sState, K8sAction, K8sEvent, { nodes: num
 
         if (dep) {
           // ReplicaSet controller automatically self-heals by spawning a replacement pod
-          const replacementNode = state.nodes[Math.floor(Math.random() * state.nodes.length)].name
+          const replacementNode = state.nodes[state.pods.length % state.nodes.length].name
+          const replacementIndex = state.pods.length + 1
           const replacement: K8sPod = {
-            id: `pod-${dep.name}-${Date.now()}`,
-            name: `${dep.name}-${Math.random().toString(36).substring(2, 7)}`,
+            id: `pod-${dep.name}-${replacementIndex}`,
+            name: `${dep.name}-${deterministicHash(`${dep.name}-${replacementIndex}`)}`,
             deployment: dep.name,
             node: replacementNode,
             status: 'Running',
-            ip: `10.244.1.${Math.floor(Math.random() * 80) + 10}`,
+            ip: `10.244.1.${20 + (replacementIndex % 50)}`,
           }
           nextPods.push(replacement)
           events.push({ type: 'POD_SCHEDULED', pod: replacement.name, node: replacementNode })
@@ -207,7 +216,8 @@ export const k8sSimulator: Simulator<K8sState, K8sAction, K8sEvent, { nodes: num
         const eligiblePods = state.pods.filter((p) => p.status === 'Running')
         if (!eligiblePods.length) return fail(state, 'NO_ENDPOINTS', `service "${action.service}" has no healthy endpoints`)
         
-        const chosen = eligiblePods[Math.floor(Math.random() * eligiblePods.length)]
+        const lastIdx = eligiblePods.findIndex((p) => p.name === state.trafficTarget)
+        const chosen = eligiblePods[(lastIdx + 1) % eligiblePods.length]
         return ok(
           { ...state, trafficTarget: chosen.name },
           [{ type: 'TRAFFIC_ROUTED', service: svc.name, targetPod: chosen.name }],

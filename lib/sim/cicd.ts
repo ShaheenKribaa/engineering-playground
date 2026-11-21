@@ -103,16 +103,17 @@ export const cicdSimulator: Simulator<CicdState, CicdAction, CicdEvent, void> = 
     switch (action.type) {
       case 'trigger': {
         const next = cicdSimulator.initialize()
+        const pipelineId = '#102'
         return ok(
           {
             ...next,
-            pipelineId: `#${Math.floor(Math.random() * 800) + 100}`,
+            pipelineId,
             branch: action.branch,
             commit: action.commit,
             status: 'running',
           },
-          [{ type: 'PIPELINE_TRIGGERED', id: next.pipelineId, branch: action.branch }],
-          `Pipeline ${next.pipelineId} triggered by git push to ${action.branch} (${action.commit}).`,
+          [{ type: 'PIPELINE_TRIGGERED', id: pipelineId, branch: action.branch }],
+          `Pipeline ${pipelineId} triggered by git push to ${action.branch} (${action.commit}).`,
         )
       }
 
